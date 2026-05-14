@@ -1,21 +1,20 @@
 import java.util.Scanner;
-public class Visitor {
-    static int visitorId;
-    static String name;
 
-    public static void bookTicket(String date, String timeSlot, int count) {
-        int result = MuseumSystem.issueTicket(name, date, timeSlot, count);
-        if (result == -2) System.out.println("No schedule found for " + date + " " + timeSlot);
+public class Visitor extends MuseumSystem {   
+
+    private static String name;
+
+    private static void bookTicket(String date, String timeSlot, int count) {
+        int result = issueTicket(name, date, timeSlot, count);
+        if      (result == -2) System.out.println("No schedule found for " + date + " " + timeSlot);
         else if (result == -1) System.out.println("Not enough seats available.");
-        else System.out.println("Booking successful! Your Ticket ID: " + result);
+        else                   System.out.println("Booking successful! Your Ticket ID: " + result);
     }
 
-    public static void panel(Scanner sc) {
+    @Override
+    public void panel(Scanner sc) {
         System.out.print("Enter your name: ");
         name = sc.nextLine();
-        System.out.print("Enter your ID: ");
-        visitorId = sc.nextInt();
-        sc.nextLine();
 
         boolean running = true;
         while (running) {
@@ -29,14 +28,12 @@ public class Visitor {
 
             switch (choice) {
                 case 1:
-                    MuseumSystem.viewSchedule();
+                    viewSchedule();
                     break;
                 case 2:
-                    System.out.print("Enter date: ");
-                    String date = sc.nextLine();
-                    System.out.print("Enter time slot: ");
-                    String slot = sc.nextLine();
-                    System.out.print("Number of tickets: ");
+                    String date = ValidationHelper.getValidDate(sc);
+                    String slot = ValidationHelper.getValidTimeSlot(sc);
+                    System.out.println("Enter number of tickets to book:");
                     int count = sc.nextInt();
                     sc.nextLine();
                     bookTicket(date, slot, count);

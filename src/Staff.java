@@ -1,18 +1,18 @@
-
-
 import java.util.Scanner;
 
-public class Staff {
-    static int staffId = 1;
-    static String name = "StaffUser";
+public class Staff extends MuseumSystem {  
 
-    public static void validateTicket(int ticketId) {
-        boolean valid = MuseumSystem.validateTicket(ticketId);
+    static int    staffId = 1;
+    static String name    = "StaffUser";
+
+    private static void validate(int ticketId) {
+        boolean valid = validateTicket(ticketId);
         if (valid) System.out.println("Entry Allowed.");
-        else System.out.println("Entry Rejected.");
+        else       System.out.println("Entry Rejected.");
     }
 
-    public static void panel(Scanner sc) {
+    @Override
+    public void panel(Scanner sc) {
         boolean running = true;
         while (running) {
             System.out.println("\n=== Staff Panel ===");
@@ -27,7 +27,7 @@ public class Staff {
                     System.out.print("Enter ticket ID: ");
                     int ticketId = sc.nextInt();
                     sc.nextLine();
-                    validateTicket(ticketId);
+                    validate(ticketId);
                     break;
                 case 2:
                     running = false;

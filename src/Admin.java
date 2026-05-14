@@ -1,16 +1,17 @@
-
 import java.util.Scanner;
 
-public class Admin {
-    static int adminId = 1;
-    static String name = "AdminUser";
+public class Admin extends MuseumSystem {  
 
-    public static void addSchedule(String date, String timeSlot, int seats) {
-        MuseumSystem.addSchedule(date, timeSlot, seats);
-        System.out.println("Schedule added: " + date + " | " + timeSlot + " | Seats: " + seats);
+    static int    adminId = 1;
+    static String name    = "AdminUser";
+
+    private static void add(String date, String timeSlot, int tickets) {
+        addSchedule(date, timeSlot, tickets);
+        System.out.println("Schedule added: " + date + " | " + timeSlot + " | Tickets: " + tickets);
     }
 
-    public static void panel(Scanner sc) {
+    @Override
+    public void panel(Scanner sc) {
         boolean running = true;
         while (running) {
             System.out.println("\n=== Admin Panel ===");
@@ -23,17 +24,13 @@ public class Admin {
 
             switch (choice) {
                 case 1:
-                    System.out.print("Enter date (e.g. 2025-06-15): ");
-                    String date = sc.nextLine();
-                    System.out.print("Enter time slot (e.g. 10:00-12:00): ");
-                    String slot = sc.nextLine();
-                    System.out.print("Enter number of seats: ");
-                    int seats = sc.nextInt();
-                    sc.nextLine();
-                    addSchedule(date, slot, seats);
+                    String date    = ValidationHelper.getValidDate(sc);
+                    String slot    = ValidationHelper.getValidTimeSlot(sc);
+                    int    tickets = ValidationHelper.getValidTicketCount(sc);
+                    add(date, slot, tickets);
                     break;
                 case 2:
-                    MuseumSystem.viewSchedule();
+                    viewSchedule();
                     break;
                 case 3:
                     running = false;

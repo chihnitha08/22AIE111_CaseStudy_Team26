@@ -1,11 +1,14 @@
-public class MuseumSystem {
-    private static String[] dates = new String[100];
-    private static String[] timeSlots = new String[100];
-    private static int[] seats = new int[100];
-    private static int[] ticketIds = new int[100];
+public abstract class MuseumSystem {
+
+    private static String[] dates        = new String[100];
+    private static String[] timeSlots    = new String[100];
+    private static int[]    seats        = new int[100];
+    private static int[]    ticketIds    = new int[100];
     private static String[] ticketDetails = new String[100];
-    private static int ticketCounter = 0;
-    private static int scheduleCount = 0;
+    private static int ticketCounter  = 0;
+    private static int scheduleCount  = 0;
+
+    public abstract void panel(java.util.Scanner sc);
 
     public static void addSchedule(String date, String timeSlot, int seatCount) {
         for (int i = 0; i < scheduleCount; i++) {
@@ -14,9 +17,9 @@ public class MuseumSystem {
                 return;
             }
         }
-        dates[scheduleCount] = date;
+        dates[scheduleCount]     = date;
         timeSlots[scheduleCount] = timeSlot;
-        seats[scheduleCount] = seatCount;
+        seats[scheduleCount]     = seatCount;
         scheduleCount++;
     }
 
@@ -38,8 +41,9 @@ public class MuseumSystem {
                 if (seats[i] < count) return -1;
                 seats[i] -= count;
                 int id = 1000 + ticketCounter;
-                ticketIds[ticketCounter] = id;
-                ticketDetails[ticketCounter] = "ID:" + id + " | " + visitorName + " | " + date + " | " + timeSlot + " | Tickets:" + count;
+                ticketIds[ticketCounter]     = id;
+                ticketDetails[ticketCounter] = "ID:" + id + " | " + visitorName
+                        + " | " + date + " | " + timeSlot + " | Tickets:" + count;
                 ticketCounter++;
                 return id;
             }
