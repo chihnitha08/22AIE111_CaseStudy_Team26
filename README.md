@@ -152,7 +152,7 @@ Entry Allowed.
 
 ## Tools / Technologies Used
 
--VS Code
+- VS Code
 - Java
 - OOP Concepts (Encapsulation, Inheritance, Polymorphism, Abstraction)
 - Scanner
